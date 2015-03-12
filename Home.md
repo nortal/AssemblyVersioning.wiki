@@ -6,7 +6,7 @@ To inject extra information to assemblies with which it is always possible to de
 * compile location or user
 * solution configuration used
 
-Implementation principles
+## Implementation principles
 * User must retain FULL control and responsibility of AssemblyVersion used for loading and dependency management.
 * Injected versioning information can be examined both in runtime and and from assembly files.
 * No extra setup must be required on every computer, everything must be in source control.
@@ -16,5 +16,4 @@ Implementation principles
 * Must NOT add any requirements to target assemblies/applications.
 * Must be flexible to suit projects with different needs and preferences.
 
-Solution makes the following assumptions:
-* MSBuild 4+ is used for compiling
+Implementation overview can be found in section ["How it works"](https://github.com/nortal/AssemblyVersioning/wiki/How-it-works).
