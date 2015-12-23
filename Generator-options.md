@@ -12,6 +12,8 @@ This generator is intended for storing the build date within standard 4-part ver
 
 This is useful for use in `FileVersionAttribute` to allow quick overview from OS file properties window about both base version AND build date.
 
+What will happen in 2017 when 70101 is no longer a valid 16-bit number? It will not break, wetween 2017-2019 the year part will be used as modulo 7.
+
 ### HumanReadable2SlotTimestamp
 This generator is similar to HumanReadable1SlotTimestamp but stores both build date and time. First 2 parts (major, minor) are retained from assembly base version, 3rd is replaced by a UTC date encoded in 16-bit number (<65536) and the 4th is replaced by UTC time part encoded in 16-bit number. The time  part is encoded in human-readably format "HHmm".
 
@@ -44,7 +46,7 @@ Users can build their own generators if the prepared ones do not suffice. They c
 
 ### Supported tokens
 #### Base version
-Allows use of "base"-version components (AssemblyVersionAttribute value read from project).
+Allows use of "base"-version components (from AssemblyVersionAttribute value read from project).
 * **Major** - 1st component of base version 
 * **Minor** - 2nd component of base version 
 * **Revision** - 3rd component of base version 
@@ -53,7 +55,7 @@ Allows use of "base"-version components (AssemblyVersionAttribute value read fro
 #### Build & environment information
 * **UserName** - name of user performing the build
 * **MachineName** - name of machine performing the build
-* **Domain** - domain name
+* **Domain** - domain name of user performing the build 
 * **BuildConfiguration** - name of visual studio build configuration (ex: Debug, Release).
 
 #### Time-related
