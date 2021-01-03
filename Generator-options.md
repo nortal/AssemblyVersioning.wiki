@@ -1,6 +1,13 @@
-User can edit the `Nortal.Utilities.AssemblyVersioning.MsBuildTask.props` file and control how any supported versioning attribute value will be generated. These units of logic are called **generators**. The tool provides a fixed set of prepared generators for typical uses and also **a customizable generator** for special needs.
+User can configure how any supported versioning attribute value should be generated. This is can be achieved by either setting MSBuild properties directly in the `.csproj`-file or by creating a file named `Nortal.Utilities.AssemblyVersioning.MsBuildTask.props` in project root or `Properties` subfolder. 
 
-## Prepared generators  
+Without any custom configuration, the following version numbers are generated:
+* `AssemblyVersionAttribute` -> (Never changed, used to derive other versions)
+* `InformationalVersionAttribute` -> `NugetSemanticVersion` (to make Semantic version 1.0 standard compatible version)
+* `FileVersionAttribute` -> `HumanReadable2SlotTimestamp` (to track compilation time)
+* `ConfigurationAttribute` -> `HumanReadableBuildInfo` (to track author, location, time, build configuration)
+
+## Built-in generators  
+The tool provides a number of prepared generators for typical uses and also **a customizable generator** for custom extensions, like source control integration, etc. The built-in generators are:
 
 ### Skip
 This generator instructs the tool that given attribute must NOT be generated. A typical use is when user is handling given attribute content manually themselves.
@@ -61,12 +68,13 @@ Allows use of "base"-version components (from AssemblyVersionAttribute value rea
 #### Time-related
 * **Now**, **UtcNow** - time of build
 * **NowDateNumber**, **UtcNowDateNumber** - human- readable date fitting into 16-bit number, in format XMMdd
-** where X := ((year mod 10) mod 7); Ensuring date number can still fit into 16-bit number after 2016.
+** where X := ((year mod 10) mod 7); Ensuring date number can still fit into 16-bit number even after 2016.
 ** example: Jan 1st, 2010 => 00101
 ** example: Sep 1st, 2015 => 50901
 ** example: Dec 31st, 2016 => 61231
 ** example: Jan 1st, 2017 => 00101
-* **NowTimeNumber**. **UtcNowTimeNumber** - time of build in format HHmm, fits in 16-bit number
+** example: Jan 24st, 2021 => 10124
+* **NowTimeNumber**. **UtcNowTimeNumber** - time of build in format HHmm (ex: `2359`), fits in 16-bit number slot in 4-part version.
 
 
 
