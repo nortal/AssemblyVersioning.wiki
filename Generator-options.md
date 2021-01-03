@@ -1,5 +1,7 @@
 User can configure how any supported versioning attribute value should be generated. This is can be achieved by either setting MSBuild properties directly in the `.csproj`-file or by creating a file named `Nortal.Utilities.AssemblyVersioning.MsBuildTask.props` in project root or `Properties` subfolder. 
 
+See the [configuration file example](https://github.com/nortal/AssemblyVersioning/wiki/Example-configuration-file) for configurable settings.
+
 Without any custom configuration, the following version numbers are generated:
 * `AssemblyVersionAttribute` -> (Never changed, used to derive other versions)
 * `InformationalVersionAttribute` -> `NugetSemanticVersion` (to make Semantic version 1.0 standard compatible version)
